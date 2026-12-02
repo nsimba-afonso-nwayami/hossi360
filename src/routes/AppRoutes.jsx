@@ -1,0 +1,51 @@
+import { Routes, Route } from "react-router-dom";
+
+// Layouts
+import SiteLayout from "../layouts/SiteLayout";
+
+// Proteção de rotas
+//import PrivateRoute from "../routes/PrivateRoute";
+
+//Site
+import Home from "../pages/site/Home";
+import Privacidade from "../pages/site/Privacidade";
+import Termos from "../pages/site/Termos";
+import NotFound from "../pages/site/NotFound";
+
+//Autenticação
+/*import Login from "../pages/auth/Login";
+import Cadastrar from "../pages/auth/Cadastrar";
+import RecuperarPassword from "../pages/auth/RecuperarPassword";
+import ResetPassword from "../pages/auth/ResetPassword";
+import VerificarEmail from "../pages/auth/VerificarEmail";
+import AcessoNegado from "../pages/auth/AcessoNegado";*/
+
+//Dashboard
+//import Dashboard from "../pages/dashboard/Dashboard";
+//import NotFoundDashboard from "../pages/dashboard/NotFoundDashboard";
+
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      {/*Rotas do site */}
+      <Route element={<SiteLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/privacidade" element={<Privacidade />} />
+        <Route path="/termos" element={<Termos />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+
+      {/*Rotas de autenticação*/}
+      {/*<Route path="/entrar" element={<Login />} />
+      <Route path="/cadastrar" element={<Cadastrar />} />
+      <Route path="/recuperar-password" element={<RecuperarPassword />} />
+      <Route path="/redefinir-password" element={<ResetPassword />} />
+      <Route path="/verificar-email" element={<VerificarEmail />} />
+      <Route path="/acesso-negado" element={<AcessoNegado />} />*/}
+
+      {/*Rotas do dashboard*/}
+      
+    </Routes>
+  );
+}
