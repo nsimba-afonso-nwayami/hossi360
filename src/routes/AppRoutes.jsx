@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 
 // Layouts
 import SiteLayout from "../layouts/SiteLayout";
+import AuthLayout from "../layouts/AuthLayout";
 
 // Proteção de rotas
 //import PrivateRoute from "../routes/PrivateRoute";
@@ -13,10 +14,10 @@ import Termos from "../pages/site/Termos";
 import NotFound from "../pages/site/NotFound";
 
 //Autenticação
-/*import Login from "../pages/auth/Login";
+import Login from "../pages/auth/Login";
 import Cadastrar from "../pages/auth/Cadastrar";
 import RecuperarPassword from "../pages/auth/RecuperarPassword";
-import ResetPassword from "../pages/auth/ResetPassword";
+/*import ResetPassword from "../pages/auth/ResetPassword";
 import VerificarEmail from "../pages/auth/VerificarEmail";
 import AcessoNegado from "../pages/auth/AcessoNegado";*/
 
@@ -35,13 +36,16 @@ export default function AppRoutes() {
         <Route path="/termos" element={<Termos />} />
       </Route>
 
-      {/*Rotas de autenticação*/}
-      {/*<Route path="/entrar" element={<Login />} />
-      <Route path="/cadastrar" element={<Cadastrar />} />
-      <Route path="/recuperar-password" element={<RecuperarPassword />} />
-      <Route path="/redefinir-password" element={<ResetPassword />} />
-      <Route path="/verificar-email" element={<VerificarEmail />} />
-      <Route path="/acesso-negado" element={<AcessoNegado />} />*/}
+      {/* Rotas de autenticação */}
+      <Route element={<AuthLayout />}>
+        <Route path="/entrar" element={<Login />} />
+        <Route path="/cadastrar" element={<Cadastrar />} />
+        <Route path="/recuperar-password" element={<RecuperarPassword />} />
+        {/*<Route path="/redefinir-password" element={<ResetPassword />} />
+        <Route path="/verificar-email" element={<VerificarEmail />} />
+        <Route path="/acesso-negado" element={<AcessoNegado />} />
+        */}
+      </Route>
 
       {/*Rotas do dashboard*/}
 
