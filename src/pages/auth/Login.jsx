@@ -37,7 +37,7 @@ export default function Login() {
       toast.success("Login validado com sucesso!");
 
       // Redirecionamento temporário
-      navigate("/");
+      navigate("/dashboard");
     } catch (error) {
       toast.error("Não foi possível realizar o login.");
     }
