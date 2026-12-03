@@ -17,14 +17,11 @@ import NotFound from "../pages/site/NotFound";
 import Login from "../pages/auth/Login";
 import Cadastrar from "../pages/auth/Cadastrar";
 import RecuperarPassword from "../pages/auth/RecuperarPassword";
-/*import ResetPassword from "../pages/auth/ResetPassword";
+import RedefinirPassword from "../pages/auth/RedefinirPassword";
 import VerificarEmail from "../pages/auth/VerificarEmail";
-import AcessoNegado from "../pages/auth/AcessoNegado";*/
 
 //Dashboard
 //import Dashboard from "../pages/dashboard/Dashboard";
-//import NotFoundDashboard from "../pages/dashboard/NotFoundDashboard";
-
 
 export default function AppRoutes() {
   return (
@@ -41,10 +38,8 @@ export default function AppRoutes() {
         <Route path="/entrar" element={<Login />} />
         <Route path="/cadastrar" element={<Cadastrar />} />
         <Route path="/recuperar-password" element={<RecuperarPassword />} />
-        {/*<Route path="/redefinir-password" element={<ResetPassword />} />
+        <Route path="/redefinir-password" element={<RedefinirPassword />} />
         <Route path="/verificar-email" element={<VerificarEmail />} />
-        <Route path="/acesso-negado" element={<AcessoNegado />} />
-        */}
       </Route>
 
       {/*Rotas do dashboard*/}
