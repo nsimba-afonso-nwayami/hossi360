@@ -184,7 +184,6 @@ export default function Contatos() {
                 isLoading={isSubmitting}
                 disabled={isSubmitting}
               >
-                <i className="fab fa-whatsapp mr-2" />
                 Enviar mensagem
               </Button>
             </form>
