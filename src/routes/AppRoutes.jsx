@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 // Layouts
 import SiteLayout from "../layouts/SiteLayout";
 import AuthLayout from "../layouts/AuthLayout";
+import DashboardLayout from "../layouts/DashboardLayout";
 
 // Proteção de rotas
 //import PrivateRoute from "../routes/PrivateRoute";
@@ -21,7 +22,7 @@ import RedefinirPassword from "../pages/auth/RedefinirPassword";
 import VerificarEmail from "../pages/auth/VerificarEmail";
 
 //Dashboard
-//import Dashboard from "../pages/dashboard/Dashboard";
+import Dashboard from "../pages/dashboard/Dashboard";
 
 export default function AppRoutes() {
   return (
@@ -43,6 +44,11 @@ export default function AppRoutes() {
       </Route>
 
       {/*Rotas do dashboard*/}
+      <Route element={<DashboardLayout />}>
+        <Route path="/dashboard/">
+          <Route path="" element={<Dashboard />} />
+        </Route>
+      </Route>
 
       {/*Rota NotFound*/}
       <Route path="*" element={<NotFound />} />
