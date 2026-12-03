@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { HashLink } from "react-router-hash-link";
+
+import ButtonLink from "../ui/ButtonLink";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
@@ -88,27 +88,29 @@ export default function Hero() {
 
                     {/* Botões */}
                     <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                      <Link
-                        to="/register"
-                        className="inline-flex items-center justify-center gap-3 rounded-lg bg-brand-500 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-brand-700"
+                      <ButtonLink
+                        href="/register"
+                        variant="primary"
+                        size="lg"
                       >
                         {slide.primary}
                         <i className="fas fa-arrow-right text-xs" />
-                      </Link>
+                      </ButtonLink>
 
-                      <HashLink
-                        to={
+                      <ButtonLink
+                        href={
                           index === 0
                             ? "/#como-funciona"
                             : index === 1
                               ? "/#funcionalidades"
                               : "/#contactos"
                         }
-                        smooth
-                        className="inline-flex items-center justify-center gap-3 rounded-lg border border-white/50 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white hover:text-brand-900"
+                        hash
+                        variant="light-outline"
+                        size="lg"
                       >
                         {slide.secondary}
-                      </HashLink>
+                      </ButtonLink>
                     </div>
                   </div>
                 </div>
