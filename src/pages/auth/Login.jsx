@@ -1,10 +1,52 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import toast from "react-hot-toast";
+
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
+import loginSchema from "../../validations/loginSchema";
 
 export default function Login() {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: yupResolver(loginSchema),
+    mode: "onTouched",
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  // Submissão assíncrona
+  const onSubmit = async (data) => {
+    try {
+      // Simulação do processamento do login
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      console.log("Dados do login:", data);
+
+      toast.success("Login validado com sucesso!");
+
+      // Redirecionamento temporário
+      navigate("/");
+    } catch (error) {
+      toast.error("Não foi possível realizar o login.");
+    }
+  };
+
+  // Erros de validação
+  const onInvalid = () => {
+    toast.error("Verifique os campos e corrija os erros.");
+  };
 
   return (
     <>
@@ -22,40 +64,48 @@ export default function Login() {
       </div>
 
       {/* Formulário */}
-      <form className="space-y-5">
+      <form
+        onSubmit={handleSubmit(onSubmit, onInvalid)}
+        noValidate
+        className="space-y-5"
+      >
         <Input
           label="E-mail"
           name="email"
           type="email"
           placeholder="exemplo@email.com"
+          register={register}
+          error={errors.email}
         />
 
-        <div>
-          <label
-            htmlFor="password"
-            className="mb-2 block text-sm font-medium text-gray-700"
+        {/* Palavra-passe */}
+        <div className="relative">
+          <Input
+            label="Palavra-passe"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            placeholder="Introduza a sua palavra-passe"
+            register={register}
+            error={errors.password}
+            className="pr-12"
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={
+              showPassword
+                ? "Ocultar palavra-passe"
+                : "Mostrar palavra-passe"
+            }
+            className="absolute right-0 top-9 flex cursor-pointer items-center px-4 py-3 text-gray-500 transition-colors hover:text-brand-700"
           >
-            Palavra-passe
-          </label>
-
-          <div className="relative">
-            <input
-              id="password"
-              name="password"
-              type={showPassword ? "text" : "password"}
-              placeholder="Introduza a sua palavra-passe"
-              className="w-full rounded-md border border-gray-300 bg-white px-4 py-3 pr-12 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
+            <i
+              className={`fas ${
+                showPassword ? "fa-eye-slash" : "fa-eye"
+              }`}
             />
-
-            <button
-              type="button"
-              onClick={() => setShowPassword((prev) => !prev)}
-              aria-label={showPassword ? "Ocultar palavra-passe" : "Mostrar palavra-passe"}
-              className="absolute cursor-pointer inset-y-0 right-0 flex items-center px-4 text-gray-500 transition-colors hover:text-brand-700"
-            >
-              <i className={`fas ${showPassword ? "fa-eye-slash" : "fa-eye"}`} />
-            </button>
-          </div>
+          </button>
 
           <div className="mt-2 text-right">
             <Link
@@ -68,7 +118,12 @@ export default function Login() {
         </div>
 
         <div className="pt-2">
-          <Button type="submit" fullWidth size="md">
+          <Button
+            type="submit"
+            fullWidth
+            size="md"
+            isLoading={isSubmitting}
+          >
             Entrar
           </Button>
         </div>

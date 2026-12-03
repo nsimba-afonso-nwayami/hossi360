@@ -1,43 +1,85 @@
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import toast from "react-hot-toast";
 
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Textarea from "../ui/Textarea";
 
+import contatosSchema from "../../validations/contatosSchema";
+
 export default function Contatos() {
-  const [formData, setFormData] = useState({
-    nome: "",
-    email: "",
-    assunto: "",
-    mensagem: "",
+  // Número fictício. Substituir pelo número oficial da Hossi360.
+  const whatsappNumber = "244924034067";
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: yupResolver(contatosSchema),
+    mode: "onTouched",
+    defaultValues: {
+      nome: "",
+      email: "",
+      assunto: "",
+      mensagem: "",
+    },
   });
 
-  const [isLoading, setIsLoading] = useState(false);
+  const onSubmit = async (data) => {
+    const toastId = toast.loading("A preparar a mensagem...");
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+    try {
+      const mensagem = `
+      Olá, equipa Hossi360!
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+      Gostaria de entrar em contacto convosco.
+
+      Nome: ${data.nome}
+      E-mail: ${data.email}
+      Assunto: ${data.assunto}
+
+      Mensagem:
+      ${data.mensagem}
+            `.trim();
+
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(mensagem)}`;
+
+      // Simulação para visualizar o processamento.
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      const whatsappWindow = window.open(
+        whatsappUrl,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      if (!whatsappWindow) {
+        toast.error(
+          "Não foi possível abrir o WhatsApp. Verifique o bloqueio de pop-ups.",
+          { id: toastId }
+        );
+        return;
+      }
+
+      toast.success("Mensagem preparada com sucesso!", {
+        id: toastId,
+      });
+    } catch {
+      toast.error("Ocorreu um erro ao preparar a mensagem.", {
+        id: toastId,
+      });
+    }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    setIsLoading(true);
-
-    // Simulação temporária até à integração com o backend.
-    setTimeout(() => {
-      console.log("Dados do formulário:", formData);
-      setIsLoading(false);
-    }, 1000);
+  const onInvalid = () => {
+    toast.error("Verifique os campos e corrija os erros do formulário.");
   };
 
   return (
     <section
-      id="contactos"
+      id="contatos"
       className="bg-background py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -82,7 +124,7 @@ export default function Contatos() {
           {/* Formulário */}
           <div className="py-2 lg:py-4">
 
-            {/* Título e texto centralizados */}
+            {/* Título e texto */}
             <div className="mb-8 text-center">
               <h3 className="text-2xl font-bold text-brand-900">
                 Envie-nos uma mensagem
@@ -93,16 +135,18 @@ export default function Contatos() {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-
+            <form
+              onSubmit={handleSubmit(onSubmit, onInvalid)}
+              noValidate
+              className="space-y-5"
+            >
               <Input
                 label="Nome completo"
                 name="nome"
                 placeholder="Introduza o seu nome"
                 autoComplete="name"
-                value={formData.nome}
-                onChange={handleChange}
-                required
+                register={register}
+                error={errors.nome}
               />
 
               <Input
@@ -111,18 +155,16 @@ export default function Contatos() {
                 type="email"
                 placeholder="exemplo@email.com"
                 autoComplete="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
+                register={register}
+                error={errors.email}
               />
 
               <Input
                 label="Assunto"
                 name="assunto"
                 placeholder="Qual é o motivo do contacto?"
-                value={formData.assunto}
-                onChange={handleChange}
-                required
+                register={register}
+                error={errors.assunto}
               />
 
               <Textarea
@@ -130,9 +172,8 @@ export default function Contatos() {
                 name="mensagem"
                 placeholder="Escreva a sua mensagem..."
                 rows={5}
-                value={formData.mensagem}
-                onChange={handleChange}
-                required
+                register={register}
+                error={errors.mensagem}
               />
 
               {/* Botão */}
@@ -140,12 +181,12 @@ export default function Contatos() {
                 type="submit"
                 fullWidth
                 size="lg"
-                isLoading={isLoading}
-                disabled={isLoading}
+                isLoading={isSubmitting}
+                disabled={isSubmitting}
               >
+                <i className="fab fa-whatsapp mr-2" />
                 Enviar mensagem
               </Button>
-
             </form>
           </div>
         </div>

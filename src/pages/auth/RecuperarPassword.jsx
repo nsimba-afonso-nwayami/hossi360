@@ -1,8 +1,48 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import toast from "react-hot-toast";
+
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
+import recuperarPasswordSchema from "../../validations/recuperarPasswordSchema";
 
 export default function RecuperarPassword() {
+  const navigate = useNavigate();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: yupResolver(recuperarPasswordSchema),
+    mode: "onTouched",
+    defaultValues: {
+      email: "",
+    },
+  });
+
+  // Envio assíncrono do pedido de recuperação
+  const onSubmit = async (data) => {
+    try {
+      // Simulação do envio do link de recuperação
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      console.log("E-mail para recuperação:", data.email);
+
+      toast.success("Pedido de recuperação realizado com sucesso!");
+
+      navigate("/redefinir-password/");
+    } catch (error) {
+      toast.error("Não foi possível enviar o link de recuperação.");
+    }
+  };
+
+  // Erros de validação
+  const onInvalid = () => {
+    toast.error("Verifique o endereço de e-mail e tente novamente.");
+  };
+
   return (
     <>
       <title>Recuperar palavra-passe | Hossi360</title>
@@ -20,16 +60,27 @@ export default function RecuperarPassword() {
       </div>
 
       {/* Formulário */}
-      <form className="space-y-5">
+      <form
+        onSubmit={handleSubmit(onSubmit, onInvalid)}
+        noValidate
+        className="space-y-5"
+      >
         <Input
           label="E-mail"
           name="email"
           type="email"
           placeholder="exemplo@email.com"
+          register={register}
+          error={errors.email}
         />
 
         <div className="pt-2">
-          <Button type="submit" fullWidth size="md">
+          <Button
+            type="submit"
+            fullWidth
+            size="md"
+            isLoading={isSubmitting}
+          >
             Enviar link de recuperação
           </Button>
         </div>
