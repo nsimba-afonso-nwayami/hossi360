@@ -33,7 +33,6 @@ export default function AppRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/privacidade" element={<Privacidade />} />
         <Route path="/termos" element={<Termos />} />
-        <Route path="*" element={<NotFound />} />
       </Route>
 
       {/*Rotas de autenticação*/}
@@ -45,6 +44,9 @@ export default function AppRoutes() {
       <Route path="/acesso-negado" element={<AcessoNegado />} />*/}
 
       {/*Rotas do dashboard*/}
+
+      {/*Rota NotFound*/}
+      <Route path="*" element={<NotFound />} />
       
     </Routes>
   );
