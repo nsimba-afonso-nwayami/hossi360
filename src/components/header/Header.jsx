@@ -75,7 +75,7 @@ export default function Header() {
         {/* Autenticação e menu mobile */}
         <div className="flex items-center gap-4 sm:gap-5">
           <Link
-            to="/login"
+            to="/entrar"
             onClick={closeMenu}
             className="flex items-center gap-2 text-sm font-semibold text-brand-900 transition-colors duration-300 hover:text-brand-500"
           >
@@ -84,7 +84,7 @@ export default function Header() {
           </Link>
 
           <Link
-            to="/register"
+            to="/cadastrar"
             onClick={closeMenu}
             className="hidden items-center gap-2 text-sm font-semibold text-brand-900 transition-colors duration-300 hover:text-brand-500 sm:flex"
           >

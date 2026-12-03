@@ -89,7 +89,7 @@ export default function Hero() {
                     {/* Botões */}
                     <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                       <ButtonLink
-                        href="/register"
+                        href="/cadastrar"
                         variant="primary"
                         size="lg"
                       >

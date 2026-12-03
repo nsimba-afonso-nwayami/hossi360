@@ -145,7 +145,7 @@ export default function Footer() {
           </div>
 
           <Link
-            to="/register"
+            to="/cadastrar"
             className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors duration-300 hover:text-brand-500"
           >
             Começar agora
