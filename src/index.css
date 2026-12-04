@@ -2,17 +2,20 @@
 
 @import "tailwindcss";
 
+
+
 @theme {
   /* Cores principais */
-  --color-brand-900: #154400;
-  --color-brand-700: #315E09;
-  --color-brand-500: #4EA004;
+  --color-brand-900: #001941;
+  --color-brand-700: #104070;
+  --color-brand-500: #1F73C9;
 
   /* Cores neutras */
   --color-surface: #FFFFFF;
-  --color-background: #F4F6F2;
-  --color-muted: #647067;
+  --color-background: #F5F7FA;
+  --color-muted: #64748B;
 }
+
 
 body {
   font-family: "Poppins", sans-serif;
