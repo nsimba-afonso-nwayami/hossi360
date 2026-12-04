@@ -1,9 +1,13 @@
+import { useState } from "react";
+
+import Button from "../../components/ui/Button";
 import StatCard from "../../components/dashboard/StatCard";
 
 import ActivityCard from "../../components/dashboard/home/ActivityCard";
 import TeamProgressCard from "../../components/dashboard/home/TeamProgressCard";
 import PlanCard from "../../components/dashboard/home/PlanCard";
 import DepartmentCard from "../../components/dashboard/home/DepartmentCard";
+import NewActivityModal from "../../components/dashboard/home/NewActivityModal";
 
 const statistics = [
   {
@@ -137,6 +141,16 @@ function SectionHeader({ title, action, href }) {
 }
 
 export default function Home() {
+  const [isActivityModalOpen, setIsActivityModalOpen] = useState(false);
+
+  const handleOpenActivityModal = () => {
+    setIsActivityModalOpen(true);
+  };
+
+  const handleCloseActivityModal = () => {
+    setIsActivityModalOpen(false);
+  };
+
   return (
     <>
       <title>Dashboard | Hossi360</title>
@@ -144,15 +158,28 @@ export default function Home() {
       <div className="space-y-8">
         {/* Apresentação */}
         <section>
-          <div className="mb-8">
-            <h2 className="text-xl font-bold tracking-tight text-brand-900 sm:text-2xl">
-              Visão geral
-            </h2>
+          <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-xl font-bold tracking-tight text-brand-900 sm:text-2xl">
+                Visão geral
+              </h2>
 
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-              Acompanhe o estado das suas actividades, consulte os principais
-              indicadores e mantenha o trabalho organizado.
-            </p>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+                Acompanhe o estado das suas actividades, consulte os principais
+                indicadores e mantenha o trabalho organizado.
+              </p>
+            </div>
+
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              onClick={handleOpenActivityModal}
+              className="w-full shrink-0 sm:w-auto"
+            >
+              <i className="fas fa-plus mr-2 text-xs" />
+              Nova actividade
+            </Button>
           </div>
 
           {/* Indicadores */}
@@ -219,12 +246,9 @@ export default function Home() {
               </div>
 
               <div>
-                <p className="text-2xl font-bold text-brand-900">
-                  3
-                </p>
-                <p className="text-xs text-muted">
-                  Departamentos
-                </p>
+                <p className="text-2xl font-bold text-brand-900">3</p>
+
+                <p className="text-xs text-muted">Departamentos</p>
               </div>
             </div>
 
@@ -239,6 +263,12 @@ export default function Home() {
           </div>
         </section>
       </div>
+
+      {/* Modal de nova actividade */}
+      <NewActivityModal
+        isOpen={isActivityModalOpen}
+        onClose={handleCloseActivityModal}
+      />
     </>
   );
 }
