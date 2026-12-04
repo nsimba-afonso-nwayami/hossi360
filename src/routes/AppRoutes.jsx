@@ -23,6 +23,7 @@ import VerificarEmail from "../pages/auth/VerificarEmail";
 
 //Dashboard
 import Dashboard from "../pages/dashboard/Dashboard";
+import Projectos from "../pages/dashboard/Projectos";
 
 export default function AppRoutes() {
   return (
@@ -47,6 +48,7 @@ export default function AppRoutes() {
       <Route element={<DashboardLayout />}>
         <Route path="/dashboard/">
           <Route path="" element={<Dashboard />} />
+          <Route path="projectos" element={<Projectos />} />
         </Route>
       </Route>
 
