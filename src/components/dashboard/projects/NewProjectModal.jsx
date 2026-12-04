@@ -238,7 +238,6 @@ export default function NewProjectModal({ isOpen, onClose }) {
           </Button>
 
           <Button type="submit" variant="primary" size="md">
-            <i className="fas fa-plus mr-2 text-xs" />
             Criar projecto
           </Button>
         </div>
