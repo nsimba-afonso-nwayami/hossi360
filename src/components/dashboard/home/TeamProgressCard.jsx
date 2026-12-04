@@ -49,7 +49,7 @@ export default function TeamProgressCard({
               cy="50"
               r={radius}
               fill="none"
-              stroke="#315E09"
+              stroke="#001941"
               strokeWidth="8"
               strokeLinecap="round"
               strokeDasharray={circumference}
