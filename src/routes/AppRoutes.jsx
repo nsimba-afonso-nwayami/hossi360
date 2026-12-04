@@ -27,6 +27,8 @@ import Projectos from "../pages/dashboard/Projectos";
 import Planos from "../pages/dashboard/Planos";
 import Actividades from "../pages/dashboard/Actividades";
 import OrdensServico from "../pages/dashboard/OrdensServico";
+import Calendario from "../pages/dashboard/Calendario";
+import Reunioes from "../pages/dashboard/Reunioes";
 
 export default function AppRoutes() {
   return (
@@ -55,6 +57,8 @@ export default function AppRoutes() {
           <Route path="planos" element={<Planos />} />
           <Route path="actividades" element={<Actividades />} />
           <Route path="ordens-servico" element={<OrdensServico />} />
+          <Route path="calendario" element={<Calendario />} />
+          <Route path="reunioes" element={<Reunioes />} />
         </Route>
       </Route>
 
