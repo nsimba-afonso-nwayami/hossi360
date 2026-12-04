@@ -2,8 +2,6 @@
 
 @import "tailwindcss";
 
-
-
 @theme {
   /* Cores principais */
   --color-brand-900: #001941;
