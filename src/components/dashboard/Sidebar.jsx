@@ -50,16 +50,6 @@ const menuGroups = [
         icon: "fas fa-users",
         path: "/dashboard/reunioes",
       },
-      {
-        label: "Correio",
-        icon: "fas fa-envelope",
-        path: "/dashboard/correio",
-      },
-      {
-        label: "Drive",
-        icon: "fas fa-cloud",
-        path: "/dashboard/drive",
-      },
     ],
   },
   {
