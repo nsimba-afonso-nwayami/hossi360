@@ -30,6 +30,7 @@ import OrdensServico from "../pages/dashboard/OrdensServico";
 import Calendario from "../pages/dashboard/Calendario";
 import Reunioes from "../pages/dashboard/Reunioes";
 import Produtividade from "../pages/dashboard/Produtividade";
+import Relatorios from "../pages/dashboard/Relatorios";
 
 export default function AppRoutes() {
   return (
@@ -61,6 +62,7 @@ export default function AppRoutes() {
           <Route path="calendario" element={<Calendario />} />
           <Route path="reunioes" element={<Reunioes />} />
           <Route path="produtividade" element={<Produtividade />} />
+          <Route path="relatorios" element={<Relatorios />} />
         </Route>
       </Route>
 
