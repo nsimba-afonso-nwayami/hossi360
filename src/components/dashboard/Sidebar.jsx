@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 
 const menuGroups = [
@@ -96,6 +97,11 @@ const menuGroups = [
         path: "/dashboard/plano-suporte",
       },
       {
+        label: "Segurança",
+        icon: "fas fa-shield-halved",
+        path: "/dashboard/seguranca",
+      },
+      {
         label: "Configurações",
         icon: "fas fa-gear",
         path: "/dashboard/configuracoes",
@@ -126,7 +132,6 @@ export default function Sidebar({ isOpen, onClose }) {
 
       {/* Sidebar */}
       <aside
-        aria-hidden={!isOpen ? undefined : undefined}
         className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-brand-900 text-white shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         } lg:translate-x-0`}
