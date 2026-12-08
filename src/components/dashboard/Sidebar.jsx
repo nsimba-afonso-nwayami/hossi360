@@ -85,11 +85,6 @@ const menuGroups = [
         icon: "fas fa-cart-shopping",
         path: "/dashboard/compras",
       },
-      {
-        label: "Pagamentos mensais",
-        icon: "fas fa-credit-card",
-        path: "/dashboard/pagamentos",
-      },
     ],
   },
   {
