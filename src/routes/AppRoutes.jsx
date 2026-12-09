@@ -36,6 +36,7 @@ import SuporteInterno from "../pages/dashboard/SuporteInterno";
 import Compras from "../pages/dashboard/Compras";
 import PlanosSuporte from "../pages/dashboard/PlanosSuporte";
 import Seguranca from "../pages/dashboard/Seguranca";
+import Configuracoes from "../pages/dashboard/Configuracoes";
 
 export default function AppRoutes() {
   return (
@@ -73,6 +74,7 @@ export default function AppRoutes() {
           <Route path="compras" element={<Compras />} />
           <Route path="plano-suporte" element={<PlanosSuporte />} />
           <Route path="seguranca" element={<Seguranca />} />
+          <Route path="configuracoes" element={<Configuracoes />} />
         </Route>
       </Route>
 
