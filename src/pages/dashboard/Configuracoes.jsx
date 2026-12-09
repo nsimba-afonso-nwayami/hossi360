@@ -5,6 +5,7 @@ import SettingsSection from "../../components/dashboard/settings/SettingsSection
 import ManageSessionsModal from "../../components/dashboard/settings/ManageSessionsModal";
 import ChangePasswordModal from "../../components/dashboard/settings/ChangePasswordModal";
 import MeetingSettingsModal from "../../components/dashboard/settings/MeetingSettingsModal";
+import CreateCompanyModal from "../../components/dashboard/settings/CreateCompanyModal";
 
 const sessions = [
   {
@@ -124,7 +125,7 @@ export default function Configuracoes() {
                 type="button"
                 variant="outline"
                 size="md"
-                disabled
+                onClick={() => openModal("company")}
               >
                 <i className="fas fa-plus mr-2 text-xs" />
                 Criar outra empresa
@@ -158,32 +159,17 @@ export default function Configuracoes() {
             </div>
 
             <div className="mt-4 flex flex-wrap gap-3">
-              <Button
-                type="button"
-                variant="primary"
-                size="md"
-                disabled
-              >
+              <Button type="button" variant="primary" size="md" disabled>
                 <i className="fas fa-rotate mr-2 text-xs" />
                 Sincronizar
               </Button>
 
-              <Button
-                type="button"
-                variant="outline"
-                size="md"
-                disabled
-              >
+              <Button type="button" variant="outline" size="md" disabled>
                 <i className="fas fa-trash-can mr-2 text-xs" />
                 Limpar cache local
               </Button>
 
-              <Button
-                type="button"
-                variant="outline"
-                size="md"
-                disabled
-              >
+              <Button type="button" variant="outline" size="md" disabled>
                 <i className="fas fa-download mr-2 text-xs" />
                 Instalar aplicação
               </Button>
@@ -206,12 +192,7 @@ export default function Configuracoes() {
             title="Cópia dos dados acessíveis"
             description="Exporte uma cópia JSON dos dados actualmente acessíveis. Esta cópia não substitui uma política de backup e recuperação do servidor."
           >
-            <Button
-              type="button"
-              variant="outline"
-              size="md"
-              disabled
-            >
+            <Button type="button" variant="outline" size="md" disabled>
               <i className="fas fa-file-export mr-2 text-xs" />
               Exportar cópia JSON
             </Button>
@@ -292,6 +273,11 @@ export default function Configuracoes() {
 
       <MeetingSettingsModal
         isOpen={activeModal === "meeting"}
+        onClose={closeModal}
+      />
+
+      <CreateCompanyModal
+        isOpen={activeModal === "company"}
         onClose={closeModal}
       />
     </>
